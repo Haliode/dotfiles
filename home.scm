@@ -3,7 +3,9 @@
   #:use-module (gnu home services)
   #:use-module (gnu home services desktop)
   #:use-module (gnu home services shells)
+  #:use-module (gnu home services shepherd)
   #:use-module (gnu home services sound)
+  #:use-module (gnu packages i2p)
   #:use-module (gnu services)
   #:use-module (gnu system shadow)
   #:use-module (guix gexp))
@@ -40,9 +42,16 @@
           ;; Session
           (service home-dbus-service-type)
           (service home-pipewire-service-type)
+          (simple-service 'i2pd home-shepherd-service-type
+            (list (shepherd-service
+                    (provision '(i2pd))
+                    (documentation "Run the i2pd I2P router.")
+                    (start #~(make-forkexec-constructor
+                               (list #$(file-append i2pd "/bin/i2pd"))))
+                    (stop #~(make-kill-destructor)))))
 
           ;; Environment
-        (simple-service 'my-package-path home-environment-variables-service-type
+          (simple-service 'my-package-path home-environment-variables-service-type
             '(("GUIX_PACKAGE_PATH" . "$HOME/dotfiles/packages")
               ("QT_PLUGIN_PATH" . "$HOME/.guix-profile/lib/qt6/plugins")
               ("QT_QPA_PLATFORMTHEME" . "kde")))
@@ -57,15 +66,15 @@
               ("gtk-3.0/settings.ini"    ,(local-file "config/gtk-3.0/settings.ini"))
               ("guix/channels.scm"       ,(local-file "channels.scm"))
               ("hypr"                    ,(local-file "config/hypr" #:recursive? #t))
-              ("kdeglobals" ,(local-file "config/kdeglobals"))
+              ("kdeglobals"              ,(local-file "config/kdeglobals"))
+              ("mako/config"             ,(local-file "config/mako/config"))
+              ("mango"                   ,(local-file "config/mango" #:recursive? #t))
+              ("mangobar"                ,(local-file "config/mangobar" #:recursive? #t))
               ("mozilla/firefox/default/chrome/userChrome.css" ,(local-file "config/firefox/userChrome.css"))
               ("mozilla/firefox/default/user.js" ,firefox-user-js)
               ("mozilla/firefox/profiles.ini"
                ,(plain-file "profiles.ini"
                             "[General]\nStartWithLastProfile=1\nVersion=2\n\n[Profile0]\nName=default\nIsRelative=1\nPath=default\nDefault=1\n"))
-              ("mako/config"             ,(local-file "config/mako/config"))
-              ("mango"                   ,(local-file "config/mango" #:recursive? #t))
-              ("mangobar"                ,(local-file "config/mangobar" #:recursive? #t))
               ("nvim"                    ,(local-file "config/nvim" #:recursive? #t))))
 
           ;; ~/.local/share
@@ -81,7 +90,10 @@
           ;; ~
           (service home-files-service-type
             `((".Xdefaults" ,%default-xdefaults)
-              (".guile"     ,%default-dotguile))))
+              (".guile"     ,%default-dotguile)
+              (".i2pd/tunnels.conf"
+               ,(plain-file "tunnels.conf"
+                            "[irc-ilita]\ntype = client\naddress = 127.0.0.1\nport = 6668\ndestination = irc.ilita.i2p\n")))))
         %base-home-services))))
 
 home-config
