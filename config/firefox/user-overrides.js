@@ -1,0 +1,9 @@
+user_pref("browser.cache.disk.enable", true);
+user_pref("browser.startup.page", 3);
+user_pref("browser.tabs.inTitlebar", 0);
+user_pref("browser.uidensity", 1);
+user_pref("privacy.resistFingerprinting", true);
+user_pref("privacy.sanitize.sanitizeOnShutdown", false);
+user_pref("sidebar.verticalTabs", true);
+user_pref("toolkit.legacyUserProfileCustomizations.stylesheets", true);
+user_pref("ui.systemUsesDarkTheme", 1);

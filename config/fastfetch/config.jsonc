@@ -1,0 +1,21 @@
+{
+  "logo": { "type": "file", "source": "~/.config/fastfetch/guix.txt",
+            "color": { "1": "38;2;245;166;35" }, "padding": { "top": 1, "right": 3 } },
+  "display": { "separator": "  ",
+               "color": { "keys": "38;2;245;166;35", "output": "38;2;232;227;220" } },
+  "modules": [
+    { "type": "custom", "outputColor": "38;2;245;166;35", "format": "\u256d\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e" },
+    { "type": "packages", "key": "\u2502 {#38;2;90;90;90}\uf1b2  {#38;2;255;255;255}pkgs  {#keys}\u2502", "format": "{guix-system} (system \uf325 ), {guix-user} (user \uf325 ), {guix-home} (home \uf325 )" },
+    { "type": "custom", "outputColor": "38;2;245;166;35", "format": "\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524" },
+    { "type": "os", "key": "\u2502 {#38;2;90;90;90}\uf36c  {#38;2;255;255;255}os    {#keys}\u2502", "format": "\uf325  {id}" },
+    { "type": "kernel", "key": "\u2502 {#38;2;90;90;90}\uf17c  {#38;2;255;255;255}kernel{#keys}\u2502", "format": "\uf31a  linux {release}" },
+    { "type": "wm", "key": "\u2502 {#38;2;90;90;90}\uf108  {#38;2;255;255;255}de/wm {#keys}\u2502", "format": "\udb84\udc43  {process-name}" },
+    { "type": "shell", "key": "\u2502 {#38;2;90;90;90}\uf120  {#38;2;255;255;255}shell {#keys}\u2502", "format": "\udb80\ude3a  {process-name}" },
+    { "type": "custom", "outputColor": "38;2;245;166;35", "format": "\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524" },
+    { "type": "cpu", "key": "\u2502 {#38;2;90;90;90}\uf2db  {#38;2;255;255;255}cpu   {#keys}\u2502" },
+    { "type": "gpu", "key": "\u2502 {#38;2;90;90;90}\udb82\udcae  {#38;2;255;255;255}gpu   {#keys}\u2502" },
+    { "type": "memory", "key": "\u2502 {#38;2;90;90;90}\udb80\udf5b  {#38;2;255;255;255}ram   {#keys}\u2502" },
+    { "type": "disk", "key": "\u2502 {#38;2;90;90;90}\uf0a0  {#38;2;255;255;255}disk  {#keys}\u2502" },
+    { "type": "custom", "outputColor": "38;2;245;166;35", "format": "\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f" }
+  ]
+}

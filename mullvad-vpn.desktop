@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=Mullvad VPN
+Exec=sh -c "setsid -f mullvad-vpn >/dev/null 2>&1"
+Icon=mullvad-vpn
+Type=Application
+Categories=Network;
