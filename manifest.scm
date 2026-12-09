@@ -1,3 +1,8 @@
+(define icon-theme
+  (if (equal? (getenv "DOTFILES_THEME") "blue")
+      "papirus-icon-theme-white"
+      "papirus-icon-theme-recolored"))
+
 (specifications->manifest
  (list
   ;; apps
@@ -37,7 +42,7 @@
   "mako"
   "mangobar"
   "mangowm"
-  "papirus-icon-theme-recolored"
+  icon-theme
   "plasma-integration"
   "qtsvg"
   "swaybg"

@@ -8,7 +8,18 @@
   #:use-module (gnu packages i2p)
   #:use-module (gnu services)
   #:use-module (gnu system shadow)
-  #:use-module (guix gexp))
+  #:use-module (guix gexp)
+  #:use-module (guix utils))
+
+;; Theme: a folder under themes/.  Pick one with
+;;   env DOTFILES_THEME=blue guix home reconfigure ~/dotfiles/home.scm
+;; Home then exports DOTFILES_THEME, so later runs keep the same theme.
+(define theme (or (getenv "DOTFILES_THEME") "orange"))
+(define theme-dir (string-append (current-source-directory) "/themes/" theme))
+(unless (file-exists? theme-dir)
+  (error "no such theme:" theme))
+(define-syntax-rule (theme-file file arg ...)
+  (local-file (string-append theme-dir "/" file) arg ...))
 
 (define firefox-user-js
   (computed-file "user.js"
@@ -52,30 +63,34 @@
 
           ;; Environment
           (simple-service 'my-package-path home-environment-variables-service-type
-            '(("GUIX_PACKAGE_PATH" . "$HOME/dotfiles/packages")
+            `(("DOTFILES_THEME" . ,theme)
+              ("GUIX_PACKAGE_PATH" . "$HOME/dotfiles/packages")
               ("QT_PLUGIN_PATH" . "$HOME/.guix-profile/lib/qt6/plugins")
               ("QT_QPA_PLATFORMTHEME" . "kde")))
 
           ;; ~/.config
           (service home-xdg-configuration-files-service-type
-            `(("fastfetch"               ,(local-file "config/fastfetch" #:recursive? #t))
-              ("flameshot/flameshot.ini" ,(local-file "config/flameshot/flameshot.ini"))
-              ("foot"                    ,(local-file "config/foot" #:recursive? #t))
-              ("fuzzel"                  ,(local-file "config/fuzzel" #:recursive? #t))
+            `(("fastfetch"               ,(theme-file "fastfetch" #:recursive? #t))
+              ("flameshot/flameshot.ini" ,(theme-file "flameshot.ini"))
+              ("foot/foot.ini"           ,(theme-file "foot.ini"))
+              ("fuzzel/fuzzel.ini"       ,(theme-file "fuzzel.ini"))
               ("gdb/gdbinit"             ,%default-gdbinit)
               ("gtk-3.0/settings.ini"    ,(local-file "config/gtk-3.0/settings.ini"))
               ("guix/channels.scm"       ,(local-file "channels.scm"))
               ("hypr"                    ,(local-file "config/hypr" #:recursive? #t))
-              ("kdeglobals"              ,(local-file "config/kdeglobals"))
-              ("mako/config"             ,(local-file "config/mako/config"))
-              ("mango"                   ,(local-file "config/mango" #:recursive? #t))
-              ("mangobar"                ,(local-file "config/mangobar" #:recursive? #t))
-              ("mozilla/firefox/default/chrome/userChrome.css" ,(local-file "config/firefox/userChrome.css"))
+              ("kdeglobals"              ,(theme-file "kdeglobals"))
+              ("mako/config"             ,(theme-file "mako"))
+              ("mango/colors.conf"       ,(theme-file "mango.conf"))
+              ("mango/config.conf"       ,(local-file "config/mango/config.conf"))
+              ("mangobar/config.jsonc"   ,(local-file "config/mangobar/config.jsonc"))
+              ("mangobar/style.css"      ,(theme-file "mangobar.css"))
+              ("mozilla/firefox/default/chrome/userChrome.css" ,(theme-file "firefox.css"))
               ("mozilla/firefox/default/user.js" ,firefox-user-js)
               ("mozilla/firefox/profiles.ini"
                ,(plain-file "profiles.ini"
                             "[General]\nStartWithLastProfile=1\nVersion=2\n\n[Profile0]\nName=default\nIsRelative=1\nPath=default\nDefault=1\n"))
-              ("nvim"                    ,(local-file "config/nvim" #:recursive? #t))))
+              ("nvim/init.lua"           ,(local-file "config/nvim/init.lua"))
+              ("nvim/lua/colors.lua"     ,(theme-file "nvim.lua"))))
 
           ;; ~/.local/share
           (simple-service 'my-desktop-files home-xdg-data-files-service-type

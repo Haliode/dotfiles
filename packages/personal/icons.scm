@@ -12,11 +12,12 @@
     (file-name "papirus-folders-1.14.0.tar.gz")
     (sha256 (base32 "1lkdbscg9k8pzr8kvj7p322546wlx4l7vvcixy4dk2k38vdj71v5"))))
 
-
-(define-public papirus-icon-theme-recolored
+;; Papirus with its folders switched to COLOR.  TINT is a list of
+;; ("#old" "#new") pairs, applied to that color's folder icons afterwards.
+(define* (papirus-with-folders name color #:optional (tint '()))
   (package
     (inherit papirus-icon-theme)
-    (name "papirus-icon-theme-recolored")
+    (name name)
     (arguments
      (substitute-keyword-arguments (package-arguments papirus-icon-theme)
        ((#:phases phases #~%standard-phases)
@@ -28,8 +29,10 @@
                  (lambda (theme)
                    (invoke "bash" "papirus-folders-1.14.0/papirus-folders"
                            "-t" (string-append #$output "/share/icons/" theme)
-                           "-o" "-C" "palebrown"))
+                           "-o" "-C" #$color))
                  '("Papirus" "Papirus-Dark"))
+                ;; inode-directory.svg is a copy of the default folder, not a
+                ;; symlink, so point it at the recolored folder.svg.
                 (for-each
                  (lambda (dir)
                    (let ((folder (string-append dir "/folder.svg"))
@@ -37,4 +40,27 @@
                      (when (and (file-exists? folder) (file-exists? alias))
                        (delete-file alias)
                        (symlink "folder.svg" alias))))
-                 (find-files #$output "^places$" #:directories? #t))))))))))
+                 (find-files #$output "^places$" #:directories? #t))
+                ;; Exact shades for this color's folder icons.
+                (let ((files (find-files
+                              #$output
+                              (lambda (file stat)
+                                (and (eq? 'regular (stat:type stat))
+                                     (or (string-prefix? (string-append "folder-" #$color)
+                                                         (basename file))
+                                         (string-prefix? (string-append "user-" #$color)
+                                                         (basename file))))))))
+                  (for-each (lambda (pair)
+                              (substitute* files
+                                (((car pair)) (cadr pair))))
+                            '#$tint))))))))))
+
+;; Orange theme.
+(define-public papirus-icon-theme-recolored
+  (papirus-with-folders "papirus-icon-theme-recolored" "palebrown"))
+
+;; Blue theme: Papirus' white folders, tinted to #fdfaf4.
+(define-public papirus-icon-theme-white
+  (papirus-with-folders "papirus-icon-theme-white" "white"
+                        '(("#e4e4e4" "#fdfaf4")
+                          ("#cccccc" "#e2dccf"))))

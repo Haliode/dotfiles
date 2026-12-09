@@ -1,0 +1,50 @@
+/* Font */
+* {
+  font-family: "Geist Mono", "Symbols Nerd Font", monospace !important;
+}
+
+/* Colors */
+:root {
+  --chrome-content-separator-color: #262626 !important;
+  --focus-outline-color: #fdfaf4 !important;
+  --panel-background-color: #0d0d0d !important;
+  --panel-border-color: #262626 !important;
+  --panel-text-color: #d8dee9 !important;
+  --sidebar-background-color: #0d0d0d !important;
+  --sidebar-border-color: #262626 !important;
+  --sidebar-text-color: #d8dee9 !important;
+  --tab-background-color-hover: #161616 !important;
+  --tab-background-color-selected: #1a1a1a !important;
+  --tab-text-color-selected: #eceff4 !important;
+  --toolbar-background-color: #0d0d0d !important;
+  --toolbar-field-background-color: #0d0d0d !important;
+  --toolbar-field-background-color-focus: #0d0d0d !important;
+  --toolbar-field-border-color: #262626 !important;
+  --toolbar-field-border-color-focus: #fdfaf4 !important;
+  --toolbar-field-text-color: #d8dee9 !important;
+  --toolbar-field-text-color-focus: #eceff4 !important;
+  --toolbar-text-color: #d8dee9 !important;
+  --toolbarbutton-icon-fill: #d8dee9 !important;
+  --toolbox-background-color: #0d0d0d !important;
+  --toolbox-background-color-inactive: #0d0d0d !important;
+  --toolbox-background-image: none !important;
+  --toolbox-text-color: #d8dee9 !important;
+  --toolbox-text-color-inactive: #d8dee9 !important;
+}
+
+/* Corners */
+:root {
+  --tab-border-radius: 5px !important;
+  --toolbarbutton-border-radius: 5px !important;
+}
+
+/* Selected tab */
+.tab-background:is([selected], [multiselected]) {
+  background-image: none !important;
+  outline: 1px solid #fdfaf4 !important;
+}
+
+/* Page background while loading */
+#tabbrowser-tabpanels {
+  background: #0d0d0d !important;
+}

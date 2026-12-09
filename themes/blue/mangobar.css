@@ -1,0 +1,131 @@
+@define-color color-bg                          #0d0d0d;
+@define-color color-fg                          #fdfaf4;
+@define-color color-border                      #262626;
+@define-color color-menu-bg                     #161616;
+@define-color color-accent                      #1066bb;
+
+@define-color color-button-urgent-bg            #c62828;
+@define-color color-button-urgent-fg            #fdfaf4;
+@define-color color-workspace-button-bg         #0d0d0d;
+@define-color color-workspace-button-fg         #fdfaf4;
+@define-color color-workspace-button-hover-bg   #262626;
+@define-color color-workspace-button-hover-fg   #1066bb;
+@define-color color-workspace-button-focused-bg #1066bb;
+@define-color color-workspace-button-focused-fg #fdfaf4;
+
+* {
+    font-family: "Geist Mono";
+    color:@color-fg;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 0;
+    margin: 0;
+    padding: 0;
+    border: none;
+    box-shadow: none;
+    min-height: 0;
+}
+
+/* Main bar */
+#bar {
+    background-color: @color-bg;
+    margin: 0;
+    padding: 0;
+    border-radius: 0;
+    border-bottom: 1px solid #262626;
+}
+
+/* Workspaces */
+#tags {
+    padding: 0 8px;
+    margin: 0;
+    background-color: @color-workspace-button-bg;
+    color: @color-workspace-button-fg;
+}
+
+#tags:hover {
+    background-color: @color-workspace-button-hover-bg;
+    color: @color-workspace-button-hover-fg;
+}
+
+#tags.active {
+    background-color: @color-workspace-button-focused-bg;
+    color: @color-workspace-button-focused-fg;
+}
+
+#tags.urgent {
+    background-color: @color-button-urgent-bg;
+    color: @color-button-urgent-fg;
+}
+
+/* Overview */
+#overview {
+    padding: 0 8px;
+    background-color: @color-workspace-button-focused-bg;
+    color: @color-workspace-button-focused-fg;
+}
+
+/* Layout indicator */
+#layout {
+    padding: 0 8px;
+    margin: 0;
+    background-color: @color-bg;
+    color: @color-accent;
+}
+
+/* Center window title — main fix */
+#title {
+    background-color: @color-bg;
+    margin: 0;
+    padding: 0 10px;
+    min-height: 0;
+    border-radius: 0;
+}
+
+/* Right-side modules */
+#clock,
+#cpu,
+#mem,
+#brightness,
+#volume,
+#network,
+#battery, {
+    background-color: @color-bg;
+    padding: 0 7px;
+    margin: 0;
+    min-height: 0;
+}
+
+/* Power */
+#custom-power {
+    padding: 0 8px;
+    margin: 0;
+    background-color: @color-bg;
+    color: @color-accent;
+}
+
+/* Tray */
+#tray {
+    padding: 0 6px;
+    margin: 0;
+    background-color: @color-bg;
+}
+
+/* Menus */
+menu {
+    background-color: #161616;
+    border: 1px solid #262626;
+    border-radius: 0;
+    font-size: 13px;
+}
+
+menuitem {
+    color: @color-fg;
+    padding: 4px 8px;
+    border-radius: 0;
+}
+
+menuitem:hover {
+    color: #fdfaf4;
+    background-color: #1066bb;
+}
