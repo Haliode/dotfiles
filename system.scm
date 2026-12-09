@@ -5,7 +5,7 @@
              (px services networking))
 
 (use-service-modules admin desktop networking xorg)
-(use-package-modules admin shells xdisorg)
+(use-package-modules admin linux shells xdisorg)
 
 (operating-system
   ;; Kernel
@@ -68,6 +68,7 @@
                    (auto-enable? #t)))
         (service elogind-service-type)
         (service gpm-service-type)
+        (udev-rules-service 'brightnessctl brightnessctl)
         (service udisks-service-type)
 
         ;; Networking

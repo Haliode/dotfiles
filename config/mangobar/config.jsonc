@@ -11,6 +11,7 @@
     "window"
   ],
     "modules-right": [
+        "battery",
         "hideclients",
         "tray",
         "cpu",

@@ -15,7 +15,7 @@
               (uri (string-append
                     "https://github.com/ryanoasis/nerd-fonts/releases/download/v"
                     version "/NerdFontsSymbolsOnly.zip"))
-              (sha256 (base32 "1g3k4hzfjih96cjq0z6aisdpvxncc81mnd5jrkhnavsgaf13djpx"))))
+              (sha256 (base32 "0iscas5bvb8bgk5pcls95nfwjl7yi23q05mili43dzl0p427jqcf"))))
     (build-system font-build-system)
     (native-inputs (list unzip))
     (home-page "https://www.nerdfonts.com/")

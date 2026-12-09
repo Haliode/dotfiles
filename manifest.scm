@@ -25,6 +25,7 @@
 
   ;; mango / desktop
   "bibata-cursor-theme"
+  "brightnessctl"
   "breeze"
   "cliphist"  
   "foot"
@@ -43,6 +44,7 @@
   "xdg-desktop-portal"
   "xdg-desktop-portal-wlr"
   "xdg-desktop-portal-gtk"
+  "wireplumber"
   "wl-clipboard"
 
   ;; shell / terminal tools
