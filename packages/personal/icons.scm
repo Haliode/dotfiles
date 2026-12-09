@@ -61,6 +61,6 @@
 
 ;; Blue theme: Papirus' white folders, tinted to #fdfaf4.
 (define-public papirus-icon-theme-white
-  (papirus-with-folders "papirus-icon-theme-white" "white"
+  (papirus-with-folders "papirus-icon-theme-ivory" "white"
                         '(("#e4e4e4" "#fdfaf4")
                           ("#cccccc" "#e2dccf"))))

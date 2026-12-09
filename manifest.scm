@@ -1,6 +1,6 @@
 (define icon-theme
   (if (equal? (getenv "DOTFILES_THEME") "blue")
-      "papirus-icon-theme-white"
+      "papirus-icon-theme-ivory"
       "papirus-icon-theme-recolored"))
 
 (specifications->manifest
