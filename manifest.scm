@@ -37,7 +37,7 @@
   "mako"
   "mangobar"
   "mangowm"
-  "papirus-icon-theme"
+  "papirus-icon-theme-recolored"
   "plasma-integration"
   "qtsvg"
   "swaybg"
