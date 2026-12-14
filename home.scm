@@ -82,6 +82,7 @@
               ("mako/config"             ,(theme-file "mako"))
               ("mango/colors.conf"       ,(theme-file "mango.conf"))
               ("mango/config.conf"       ,(local-file "config/mango/config.conf"))
+              ("xdg-desktop-portal/mango-portals.conf" ,(local-file "config/xdg-desktop-portal/mango-portals.conf"))
               ("mangobar/config.jsonc"   ,(local-file "config/mangobar/config.jsonc"))
               ("mangobar/style.css"      ,(theme-file "mangobar.css"))
               ("mozilla/firefox/default/chrome/userChrome.css" ,(theme-file "firefox.css"))

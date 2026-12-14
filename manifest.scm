@@ -8,7 +8,7 @@
   ;; apps
   "dolphin"
   "firefox"
-  "icedove-wayland"
+;  "icedove-wayland" 
   "keepassxc"
   "mpv"
   "obsidian-sandboxed"
@@ -45,11 +45,12 @@
   "mangobar"
   "mangowm"
   icon-theme
-  "pcmanfm-qt"
+  "pcmanfm-qt" "xdg-desktop-portal-kde"
   "polkit-kde-agent"
   "plasma-integration"
   "qtsvg"
   "xdg-desktop-portal"
+  "xdg-desktop-portal-kde"
   "xdg-desktop-portal-wlr"
   "xdg-desktop-portal-gtk"
   "wireplumber"

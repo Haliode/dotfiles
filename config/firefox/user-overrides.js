@@ -7,3 +7,4 @@ user_pref("privacy.sanitize.sanitizeOnShutdown", false);
 user_pref("sidebar.verticalTabs", true);
 user_pref("toolkit.legacyUserProfileCustomizations.stylesheets", true);
 user_pref("ui.systemUsesDarkTheme", 1);
+user_pref("widget.use-xdg-desktop-portal.file-picker", 1);
