@@ -38,9 +38,11 @@
     "window": {
         "format": "{}"
     },
-    "network": {
-        "format": "󰈀 {ifname}",
-        "format-alt": "↓{down} ↑{up}"
+        "network": {
+        "format-wifi": "󰖩 {essid}",
+        "format-ethernet": "󰈀 {ifname}",
+        "format-disconnected": "󰖪",
+        "on-click": "nm-connection-editor"
     },
     "hideclients": {
         "format": " {}"
